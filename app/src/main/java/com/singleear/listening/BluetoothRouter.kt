@@ -21,7 +21,7 @@ data class BluetoothSummary(
 
 class BluetoothRouter(private val context: Context) {
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-    private val bluetoothManager = context.getSystemService(Context.BLUETOOTH_MANAGER) as BluetoothManager
+    private val bluetoothManager = context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
