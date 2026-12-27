@@ -60,7 +60,7 @@ object AudioController {
         }
     }
 
-    fun configure(config: EngineConfig) = synchronized(lock) {
+    fun configure(config: EngineConfig): Unit = synchronized(lock) {
         if (handle == 0L) return
         nativeConfigure(
             handle,
