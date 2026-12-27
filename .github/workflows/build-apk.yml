@@ -35,19 +35,18 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;27.2.12479018"
 
       - name: Build debug APK
-        run: cd SingleEarListening && bash gradlew assembleDebug --no-daemon --stacktrace
+        run: bash gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload Actions artifact
         uses: actions/upload-artifact@v4
         with:
           name: single-ear-listening-apk
-          path: SingleEarListening/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK as release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd SingleEarListening
           gh release create v0.1.0 \
             --title "单耳聆听 / Single-Ear Listening v0.1.0" \
             --notes "可直接安装到 Android 10+ 手机的调试 APK" \
