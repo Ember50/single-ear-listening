@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">单耳聆听</string>
+    <string name="notification_channel">单耳聆听前台服务</string>
+    <string name="notification_title">单耳聆听运行中</string>
+    <string name="notification_text">正在定向拾音并增强人声，仅送往健听耳</string>
+    <string name="stop">停止</string>
+</resources>
